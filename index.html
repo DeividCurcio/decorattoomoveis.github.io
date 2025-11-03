@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Decoratto Móveis — seu lar com estilo</title>
+  <meta name="description" content="Decoratto Móveis: sofás, mesas, cadeiras, estantes e iluminação com design e conforto." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="topbar" role="banner">
+    <div class="container topbar__row">
+      <a href="#" class="logo" aria-label="Decoratto Móveis - Página inicial">
+        <span class="logo__mark">D</span>
+        <span class="logo__text">Decoratto <strong>Móveis</strong></span>
+      </a>
+
+      <form class="search" role="search" aria-label="Buscar produtos">
+        <input id="searchInput" type="search" placeholder="Busque por 'sofá', 'mesa', 'industrial'..." autocomplete="off" />
+        <button type="submit" aria-label="Buscar">🔎</button>
+      </form>
+
+      <nav class="actions" aria-label="Ações">
+        <button id="themeToggle" class="btn btn--ghost" aria-label="Alternar tema">🌓</button>
+        <button id="aiToggle" class="btn btn--primary" aria-haspopup="dialog" aria-controls="aiPanel">Assistente IA</button>
+        <button id="cartToggle" class="btn btn--accent" aria-haspopup="dialog" aria-controls="cartDrawer">
+          🛒 <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="container">
+    <section class="hero">
+      <div class="hero__text">
+        <h1>Decore com <span class="grad">Design</span> & <span class="grad">Conforto</span></h1>
+        <p>Peças selecionadas para transformar sua casa — sofás modulares, mesas de jantar, cadeiras ergonômicas e muito mais.</p>
+        <a href="#catalogo" class="btn btn--primary">Ver coleção</a>
+      </div>
+      <div class="hero__img" role="img" aria-label="Sala de estar moderna com sofá e iluminação natural"></div>
+    </section>
+
+    <section class="filters" aria-label="Filtros do catálogo">
+      <div class="filters__chips" id="categoryChips" role="tablist" aria-label="Categorias">
+        <button class="chip chip--active" data-cat="todas" role="tab" aria-selected="true">Todas</button>
+        <button class="chip" data-cat="Sofás" role="tab">Sofás</button>
+        <button class="chip" data-cat="Mesas" role="tab">Mesas</button>
+        <button class="chip" data-cat="Cadeiras" role="tab">Cadeiras</button>
+        <button class="chip" data-cat="Estantes" role="tab">Estantes</button>
+        <button class="chip" data-cat="Camas" role="tab">Camas</button>
+        <button class="chip" data-cat="Iluminação" role="tab">Iluminação</button>
+      </div>
+      <label class="filters__sort">
+        Ordenar por:
+        <select id="sortSelect" aria-label="Ordenar produtos">
+          <option value="relevancia">Relevância</option>
+          <option value="precoAsc">Menor preço</option>
+          <option value="precoDesc">Maior preço</option>
+          <option value="avaliacaoDesc">Melhor avaliação</option>
+        </select>
+      </label>
+    </section>
+
+    <section id="catalogo" class="grid" aria-live="polite" aria-busy="false">
+      <!-- Cards gerados via JS -->
+    </section>
+
+    <!-- Paginação / Ver mais -->
+    <div class="load-more" id="loadMoreWrap" hidden>
+      <button id="loadMoreBtn" class="btn btn--ghost">Ver mais</button>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__row">
+      <div>
+        <h4>Decoratto <strong>Móveis</strong></h4>
+        <p>Feito com ❤️ no Brasil. Qualidade, conforto e design para todos os ambientes.</p>
+      </div>
+      <div>
+        <h5>Atendimento</h5>
+        <ul>
+          <li><a href="#" aria-disabled="true">Política de trocas</a></li>
+          <li><a href="#" aria-disabled="true">Garantia</a></li>
+          <li><a href="#" aria-disabled="true">Fale conosco</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Assine novidades</h5>
+        <form class="newsletter" aria-label="Assinar novidades por e-mail">
+          <input type="email" placeholder="Seu e-mail" aria-label="E-mail" />
+          <button class="btn btn--primary" type="submit">Assinar</button>
+        </form>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Drawer do Carrinho -->
+  <aside id="cartDrawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+    <div class="drawer__panel">
+      <header class="drawer__header">
+        <h3 id="cartTitle">Seu carrinho</h3>
+        <button class="icon-btn" id="cartClose" aria-label="Fechar carrinho">✕</button>
+      </header>
+      <div id="cartItems" class="drawer__content"></div>
+      <footer class="drawer__footer">
+        <div class="total">
+          <span>Total</span>
+          <strong id="cartTotal">R$ 0,00</strong>
+        </div>
+        <button id="checkoutBtn" class="btn btn--accent">Finalizar compra</button>
+      </footer>
+    </div>
+    <div class="drawer__backdrop" data-close="cart"></div>
+  </aside>
+
+  <!-- Painel do Assistente IA -->
+  <aside id="aiPanel" class="drawer drawer--left" role="dialog" aria-modal="true" aria-labelledby="aiTitle" aria-hidden="true">
+    <div class="drawer__panel">
+      <header class="drawer__header">
+        <h3 id="aiTitle">Assistente Decoratto</h3>
+        <div class="ai__controls">
+          <select id="aiMode" aria-label="Modo da IA">
+            <option value="local">IA Local (offline)</option>
+            <option value="openai">OpenAI (teste rápido)</option>
+            <option value="server">Servidor (seguro)</option>
+          </select>
+          <button id="aiConfigBtn" class="btn btn--ghost">Configurar IA</button>
+        </div>
+        <button class="icon-btn" id="aiClose" aria-label="Fechar assistente">✕</button>
+      </header>
+      <div id="aiMessages" class="drawer__content chat" aria-live="polite"></div>
+      <footer class="drawer__footer chat__input">
+        <form id="aiForm">
+          <input id="aiPrompt" type="text" placeholder="Descreva o que você procura (ex.: 'sofá para sala pequena')" autocomplete="off" />
+          <button class="btn btn--primary" type="submit">Enviar</button>
+        </form>
+      </footer>
+    </div>
+    <div class="drawer__backdrop" data-close="ai"></div>
+  </aside>
+
+  <!-- Modal Configurar IA -->
+  <dialog id="aiConfigModal" class="modal" aria-labelledby="aiConfigTitle">
+    <form method="dialog" class="modal__panel">
+      <header class="modal__header">
+        <h3 id="aiConfigTitle">Configurar IA</h3>
+        <button class="icon-btn" value="cancel" aria-label="Fechar">✕</button>
+      </header>
+      <div class="modal__content">
+        <p><strong>Aviso:</strong> no modo <em>OpenAI</em> (direto), a chave fica exposta no navegador. Em produção use o modo <strong>Servidor</strong> com backend.</p>
+        <label>API Key (somente para modo OpenAI)
+          <input id="apiKeyInput" type="password" placeholder="sk-..." autocomplete="off" />
+        </label>
+        <label>Modelo (OpenAI)
+          <input id="modelInput" type="text" value="gpt-4o-mini" />
+        </label>
+        <label>Endpoint do Servidor (modo seguro)
+          <input id="endpointInput" type="text" value="http://localhost:3000/api/ai" />
+        </label>
+      </div>
+      <footer class="modal__footer">
+        <button class="btn btn--ghost" value="cancel">Cancelar</button>
+        <button id="saveAiConfig" class="btn btn--primary" value="default">Salvar</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Modal de Produto (variações/estoque) -->
+  <dialog id="productModal" class="modal" aria-labelledby="prodTitle">
+    <form method="dialog" class="modal__panel">
+      <header class="modal__header">
+        <h3 id="prodTitle">Produto</h3>
+        <button class="icon-btn" value="cancel" aria-label="Fechar">✕</button>
+      </header>
+      <div class="modal__content product">
+        <img id="prodImg" class="prod__img" alt="" />
+        <div class="prod__info">
+          <div class="prod__price" id="prodPrice"></div>
+          <div class="prod__rating" id="prodRating"></div>
+
+          <div id="optCor" class="option-group" hidden>
+            <div class="option-label">Cor</div>
+            <div class="options" id="optCorList"></div>
+          </div>
+          <div id="optTam" class="option-group" hidden>
+            <div class="option-label">Tamanho</div>
+            <div class="options" id="optTamList"></div>
+          </div>
+
+          <div class="stock" id="stockInfo">—</div>
+
+          <div class="qty qty--modal">
+            <button type="button" id="qtyMinus" aria-label="Diminuir">−</button>
+            <span id="qtyLabel">1</span>
+            <button type="button" id="qtyPlus" aria-label="Aumentar">+</button>
+          </div>
+        </div>
+      </div>
+      <footer class="modal__footer">
+        <button class="btn btn--ghost" value="cancel">Cancelar</button>
+        <button id="addToCartBtn" class="btn btn--accent" value="default">Adicionar ao carrinho</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Toasts -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
